@@ -19,8 +19,8 @@ return {
   },
   {
     "swaits/zellij-nav.nvim",
-    lazy = true,
-    event = "VeryLazy",
+    -- lazy = true,
+    -- event = "VeryLazy",
     keys = {
       { "<c-h>", "<cmd>ZellijNavigateLeftTab<cr>", { silent = true, desc = "navigate left or tab" }, mode = { "n" } },
       { "<c-j>", "<cmd>ZellijNavigateDown<cr>", { silent = true, desc = "navigate down" }, mode = { "n" } },

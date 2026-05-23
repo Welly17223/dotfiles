@@ -24,6 +24,8 @@ local servers = {
   "ts_ls",
   "arduino_language_server",
   "tinymist",
+  "yamlls",
+  "svlangserver",
 } --, "ansiblels" }
 
 vim.lsp.enable(servers)
@@ -46,6 +48,18 @@ vim.lsp.config("tinymist", {
   cmd = { "tinymist" },
   filetypes = { "typst" },
 })
+
+---@type vim.lsp.Config
+local clangd_config = {
+  cmd = {
+    "clangd",
+    "--clang-tidy",
+    "--background-index",
+    "--completion-style=detailed",
+  },
+}
+
+vim.lsp.config("clangd", clangd_config)
 
 vim.lsp.config("gopls", {
   settings = {
@@ -158,5 +172,15 @@ vim.lsp.config("arduino_language_server", {
 vim.lsp.config("tinymist", {
   settings = {
     formatterMode = "typstyle",
+  },
+})
+
+vim.lsp.config("yamlls", {
+  settings = {
+    yaml = {
+      schemas = {
+        ["https://json.schemastore.org/github-workflow.json"] = "/.github/workflows/*",
+      },
+    },
   },
 })

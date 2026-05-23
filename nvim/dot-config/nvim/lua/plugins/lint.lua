@@ -8,8 +8,8 @@ return {
       lint.linters_by_ft = {
         -- yaml = { "ansible_lint" },
         ansible = { "ansible_lint" },
-        c = { "cppcheck" },
-        cpp = { "cppcheck" },
+        c = { "cppcheck", "clangtidy" },
+        cpp = { "cppcheck", "clangtidy" },
       }
 
       vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "TextChanged", "InsertLeave" }, {
