@@ -1,4 +1,5 @@
-return {
+return {}
+--[[ return {
   "https://codeberg.org/esensar/nvim-dev-container",
   opts = {
     config_search_start = function()
@@ -55,4 +56,4 @@ return {
     "DevcontainerLogs",
     "DevcontainerEditNearestConfig",
   },
-}
+} ]]--

@@ -27,6 +27,7 @@ local servers = {
 } --, "ansiblels" }
 
 vim.lsp.enable(servers)
+vim.lsp.codelens.enable(true)
 
 -- configuring single server, example: typescript
 -- lspconfig.ts_ls.setup {
