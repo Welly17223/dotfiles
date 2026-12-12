@@ -16,10 +16,4 @@ return {
       { "<M-h>", mode = { "n", "v" } },
     },
   },
-  {
-    "echasnovski/mini.align",
-    event = "VeryLazy",
-    version = "*",
-    opts = {},
-  }
 }
