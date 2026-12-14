@@ -11,6 +11,7 @@ M.base46 = {
   hl_override = {
     ["@comment"] = { italic = true },
     Comment = { italic = true },
+    Visual = { bg = "#0B3580" },
     CursorLine = {
       bg = {
         "black",
