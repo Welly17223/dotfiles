@@ -1,3 +1,12 @@
+use-grammars = { except = [ "go", "gomod", "gotmpl", "gowork" ] }
+
+[language-server.ltex-ls-plus]
+command = "ltex-ls-plus"
+
+[language-server.ltex-ls-plus.config]
+ltex.language = "en-US"
+ltex.diagnosticSeverity = "hint"
+
 [[language]]
 name = "python"
 language-servers = ["ruff", "basedpyright"]
@@ -5,7 +14,17 @@ formatter = {command = "sh", args = ["-c","ruff check --fix - | ruff format -"]}
 
 [[language]]
 name = "typst"
+soft-wrap.enable = true
 language-servers = ["tinymist"]
+
+[[language]]
+name = "markdown"
+soft-wrap.enable = true
+language-servers = ["marksman", "ltex-ls-plus"]
+
+[[language]]
+name = "latex"
+soft-wrap.enable = true
 
 [language-server.ruff]
 command = "ruff"
