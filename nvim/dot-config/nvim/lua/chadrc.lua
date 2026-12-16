@@ -9,9 +9,15 @@ M.base46 = {
   theme = "tokyodark",
 
   hl_override = {
-    ["@comment"] = { italic = true },
-    Comment = { italic = true },
-    Visual = { bg = "#0B3580" },
+    ["@comment"] = { italic = true, fg = "#656D75" },
+    Comment = { italic = true, fg = "#656D75" },
+    Visual = {
+      bg = "#0F2E82" --[[ {
+        "black",
+        "blue",
+        20
+      } ]]
+    }, --[[ { bg = "#0B3580" }, ]]
     CursorLine = {
       bg = {
         "black",

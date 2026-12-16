@@ -55,11 +55,76 @@ map({ "n", "v" }, "<A-i>", function()
 end)
 
 map({ "n", "v" }, "<A-n>", function()
-  vim.treesitter.select('next')
+  local node = vim.treesitter.get_node()
+  if node == nil then return end
+
+  local next_node
+  local mode = vim.api.nvim_get_mode().mode
+
+  if next_node == nil then
+    local parent = node
+
+    while parent ~= nil do
+      next_node = parent:next_named_sibling()
+
+      if next_node ~= nil then
+        local range = vim.treesitter.get_range(next_node, nil, nil)
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+        vim.api.nvim_win_set_cursor(0, {
+          range[1] + 1, range[2]
+        })
+
+        if mode == "V" or mode == "v" then
+          vim.treesitter.select('parent')
+        end
+
+        break
+      end
+
+      parent = parent:parent()
+    end
+  else
+    vim.treesitter.select('next')
+    if mode ~= "V" or mode ~= "v" then
+      vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+    end
+  end
 end)
 
 map({ "n", "v" }, "<A-p>", function()
-  vim.treesitter.select('prev')
+  local node = vim.treesitter.get_node()
+  if node == nil then return end
+
+  local prev_node = node:next_named_sibling()
+  local mode = vim.api.nvim_get_mode().mode
+
+  if prev_node == nil then
+    local parent = node
+
+    while parent ~= nil do
+      prev_node = parent.prev_named_sibling(parent)
+
+      if prev_node ~= nil then
+        local range = vim.treesitter.get_range(prev_node, nil, nil)
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+        vim.api.nvim_win_set_cursor(0, {
+          range[1] + 1, range[2]
+        })
+
+        if mode == "V" or mode == "v" then
+          vim.treesitter.select('parent')
+        end
+        break
+      end
+
+      parent = parent.parent(parent)
+    end
+  else
+    vim.treesitter.select('prev')
+    if mode ~= "V" or mode ~= "v" then
+      vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+    end
+  end
 end)
 
 -- Clear multi cursor
