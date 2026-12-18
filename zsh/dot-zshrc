@@ -1,6 +1,6 @@
 # zmodload zsh/zprof
 # path
-fpath=($HOME/.zsh_completion $fpath)
+fpath+=($HOME/.zsh_completion)
 
 # environment variables
 export QT_QPA_PLATFORMTHEME=kde
