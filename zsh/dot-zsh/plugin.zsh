@@ -6,7 +6,10 @@ source "${ZINIT_HOME}/zinit.zsh"
 zinit ice depth"1" lucid; zinit light romkatv/powerlevel10k
 # zinit ice wait depth"1" lucid; zinit light zsh-users/zsh-completions
 
-zinit wait lucid for \
+zinit ice wait"0a" lucid 
+zinit light zpm-zsh/helpers
+
+zinit wait"0b" lucid for \
   OMZ::plugins/ssh/ssh.plugin.zsh \
   OMZ::plugins/kitty/kitty.plugin.zsh \
   OMZ::plugins/sudo/sudo.plugin.zsh \
